@@ -1,0 +1,320 @@
+{
+  "checked_at": "2026-11-01T21:22:25+0700",
+  "scope": "Read-only baseline inspection; no baseline train/replay/startup or package installation. Diagnostic report written only under source_code.",
+  "system": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "python_executable": "C:\\Users\\DELL\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "bits": 64,
+    "logical_cpus": 8,
+    "disk_free_gib": {
+      "C:/": 202.15,
+      "D:/": 183.38
+    },
+    "cpu": "11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz",
+    "ram_gib": 23.39,
+    "available_ram_gib": 12.73
+  },
+  "tools": {
+    "python": "C:\\Users\\DELL\\AppData\\Local\\Programs\\Python\\Python312\\python.EXE",
+    "pip": "C:\\Users\\DELL\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\pip.EXE",
+    "uv": null,
+    "git": "C:\\Users\\DELL\\AppData\\Local\\Programs\\Git\\cmd\\git.EXE",
+    "node": "C:\\Program Files\\nodejs\\node.EXE",
+    "npm": "C:\\Program Files\\nodejs\\npm.CMD",
+    "mosquitto": null
+  },
+  "venv_config": "home = C:\\Users\\DELL\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\nimplementation = CPython\nuv = 0.12.13\nversion_info = 3.12\ninclude-system-site-packages = false\n",
+  "baseline_python": {
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "error: uv trampoline failed to spawn Python child process\n  Caused by: entity not found (os error 2)"
+  },
+  "dependencies": [
+    {
+      "name": "tensorflow",
+      "required": "2.20.0",
+      "baseline_metadata": "2.20.0",
+      "global_python": null
+    },
+    {
+      "name": "scikit-learn",
+      "required": "1.8.0",
+      "baseline_metadata": "1.8.0",
+      "global_python": null
+    },
+    {
+      "name": "pandas",
+      "required": "2.3.3",
+      "baseline_metadata": "2.3.3",
+      "global_python": null
+    },
+    {
+      "name": "numpy",
+      "required": "2.5.4",
+      "baseline_metadata": "2.5.4",
+      "global_python": null
+    },
+    {
+      "name": "matplotlib",
+      "required": "3.11.2",
+      "baseline_metadata": "3.11.2",
+      "global_python": null
+    },
+    {
+      "name": "fastapi",
+      "required": "0.143.3",
+      "baseline_metadata": "0.143.3",
+      "global_python": null
+    },
+    {
+      "name": "uvicorn",
+      "required": "0.54.0",
+      "baseline_metadata": "0.54.0",
+      "global_python": null
+    },
+    {
+      "name": "paho-mqtt",
+      "required": "2.1.0",
+      "baseline_metadata": "2.1.0",
+      "global_python": null
+    },
+    {
+      "name": "amqtt",
+      "required": "0.12.1",
+      "baseline_metadata": "0.12.1",
+      "global_python": null
+    },
+    {
+      "name": "requests",
+      "required": "2.34.2",
+      "baseline_metadata": "2.34.2",
+      "global_python": null
+    },
+    {
+      "name": "httpx",
+      "required": "0.28.1",
+      "baseline_metadata": "0.28.1",
+      "global_python": null
+    },
+    {
+      "name": "plotly",
+      "required": "7.1.0",
+      "baseline_metadata": "7.1.0",
+      "global_python": null
+    },
+    {
+      "name": "psutil",
+      "required": "7.2.2",
+      "baseline_metadata": "7.2.2",
+      "global_python": null
+    },
+    {
+      "name": "pytest",
+      "required": "9.1.1",
+      "baseline_metadata": "9.1.1",
+      "global_python": null
+    }
+  ],
+  "diagnostic_imports": [
+    {
+      "name": "numpy",
+      "exit_code": 0,
+      "seconds": 1.01,
+      "stdout": "2.5.4\n2.0\n",
+      "stderr": ""
+    },
+    {
+      "name": "pandas",
+      "exit_code": 0,
+      "seconds": 1.82,
+      "stdout": "2.3.3\n2.0\n",
+      "stderr": ""
+    },
+    {
+      "name": "scikit-learn",
+      "exit_code": 0,
+      "seconds": 13.68,
+      "stdout": "1.8.0\n[-0.68774367]\n",
+      "stderr": ""
+    },
+    {
+      "name": "tensorflow",
+      "exit_code": 0,
+      "seconds": 13.99,
+      "stdout": "2.20.0\n[[11.]]\ndevices [PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]\n",
+      "stderr": ""
+    },
+    {
+      "name": "fastapi_uvicorn",
+      "exit_code": 0,
+      "seconds": 1.26,
+      "stdout": "0.143.3 0.54.0 200 {'ok': True}\n",
+      "stderr": "D:\\DoAnTotNghiep\\iot_outlier_lab\\.venv\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n  from starlette.testclient import TestClient as TestClient  # noqa\n"
+    },
+    {
+      "name": "mqtt",
+      "exit_code": 0,
+      "seconds": 0.48,
+      "stdout": "Paho client and aMQTT import OK\n",
+      "stderr": ""
+    },
+    {
+      "name": "matplotlib",
+      "exit_code": 0,
+      "seconds": 0.87,
+      "stdout": "3.11.2 17771\n",
+      "stderr": ""
+    },
+    {
+      "name": "other_requirements",
+      "exit_code": 0,
+      "seconds": 0.84,
+      "stdout": "requests/httpx/plotly/psutil/pytest/joblib imported\n",
+      "stderr": ""
+    }
+  ],
+  "network": {
+    "8765": {
+      "listening": false,
+      "connect_error": "timed out",
+      "bind_available": true
+    },
+    "18883": {
+      "listening": false,
+      "connect_error": "timed out",
+      "bind_available": true
+    }
+  },
+  "data": {
+    "raw_exists": true,
+    "bytes": 32956284,
+    "sha256": "95a3c9b720fffdb85f0330d09bfab41b0b3cad0ca86c0d7d5f3accacb4ac999a",
+    "hash_matches_manifest": true,
+    "arrays": [
+      {
+        "name": "data.npy",
+        "descr": "<f8",
+        "fortran_order": false,
+        "shape": [
+          16992,
+          307,
+          3
+        ]
+      }
+    ]
+  },
+  "models": [
+    {
+      "device": "pems04_node_000",
+      "files": {
+        "metadata.json": true,
+        "scaler.joblib": true,
+        "isolation_forest.joblib": true,
+        "lstm_autoencoder.keras": true
+      },
+      "keras_zip_integrity": null,
+      "keras_metadata": {
+        "keras_version": "3.15.1",
+        "date_saved": "2026-10-18@13:43:20"
+      }
+    },
+    {
+      "device": "pems04_node_001",
+      "files": {
+        "metadata.json": true,
+        "scaler.joblib": true,
+        "isolation_forest.joblib": true,
+        "lstm_autoencoder.keras": true
+      },
+      "keras_zip_integrity": null,
+      "keras_metadata": {
+        "keras_version": "3.15.1",
+        "date_saved": "2026-10-18@13:44:17"
+      }
+    },
+    {
+      "device": "pems04_node_002",
+      "files": {
+        "metadata.json": true,
+        "scaler.joblib": true,
+        "isolation_forest.joblib": true,
+        "lstm_autoencoder.keras": true
+      },
+      "keras_zip_integrity": null,
+      "keras_metadata": {
+        "keras_version": "3.15.1",
+        "date_saved": "2026-10-18@13:45:22"
+      }
+    }
+  ],
+  "conclusion": "NOT_READY: baseline venv Python cannot start; global Python lacks project dependencies. Metadata existence and diagnostic imports do not create a reproducible working environment.",
+  "additional_smoke_tests": {
+    "model_smoke": [
+      {
+        "device": "pems04_node_000",
+        "ok": true,
+        "if_score": 0.5521892711805063,
+        "ae_score": 0.021956518292427063,
+        "ae_output_shape": [
+          1,
+          48,
+          1
+        ],
+        "model_version": "pems04-20261018T064231"
+      },
+      {
+        "device": "pems04_node_001",
+        "ok": true,
+        "if_score": 0.45902836035927597,
+        "ae_score": 0.018408583477139473,
+        "ae_output_shape": [
+          1,
+          24,
+          1
+        ],
+        "model_version": "pems04-20261018T064231"
+      },
+      {
+        "device": "pems04_node_002",
+        "ok": true,
+        "if_score": 0.5063708733504095,
+        "ae_score": 0.008706730790436268,
+        "ae_output_shape": [
+          1,
+          24,
+          1
+        ],
+        "model_version": "pems04-20261018T064231"
+      }
+    ],
+    "listener_rows": [],
+    "loopback_self_test": {
+      "ok": true,
+      "port": 51662
+    }
+  },
+  "diagnostic_import_note": "Import and model smoke tests use system Python with baseline site-packages temporarily inserted into sys.path in child processes. This is diagnostic only, not an installed new environment.",
+  "metadata_dependency_audit": {
+    "installed_distributions": 87,
+    "active_requirements_checked": 124,
+    "issues": [],
+    "scope": "All baseline site-packages distributions; current Python/Windows markers; optional extras excluded."
+  },
+  "mqtt_roundtrip": {
+    "ok": true,
+    "protocol": "MQTT 3.1.1",
+    "qos": 1,
+    "bind": "127.0.0.1",
+    "port": 51670,
+    "messages": 1,
+    "scope": "Temporary diagnostic broker and client; no baseline API/database used."
+  },
+  "diagnostic_notes": [
+    "Baseline application startup and existing tests were not run because its venv interpreter is broken; baseline model outputs/data were not overwritten.",
+    "Model smoke test caused Matplotlib to fall back to a temporary cache because the default user cache path is not writable from this execution context. Set MPLCONFIGDIR to a writable project/temp directory when preparing the new environment.",
+    "FastAPI in-memory TestClient returned HTTP 200; its dependency emitted a non-fatal httpx deprecation warning.",
+    "No uv executable was found on PATH or at the checked default user location. The configured uv-managed base Python home is absent.",
+    "No application code was moved or edited; source_code was created for subsequent implementation."
+  ]
+}

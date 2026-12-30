@@ -1,0 +1,23 @@
+{
+  "seed": 42,
+  "source_url": "https://raw.githubusercontent.com/guoshnBJTU/ASTGNN/main/data/PEMS04/PEMS04.npz",
+  "node_indices": [0, 1, 2],
+  "sample_minutes": 5,
+  "start_local": "2018-01-01T00:00:00-08:00",
+  "split_ratios": [0.6, 0.2, 0.2],
+  "window_candidates": [24, 48],
+  "if_trees": [100, 200],
+  "train_stride": 6,
+  "epochs": 12,
+  "patience": 3,
+  "batch_size": 128,
+  "lstm_units": [32, 16],
+  "injection_fraction": 0.05,
+  "injection_strength": 3.0,
+  "threshold_max_normal_fpr": 0.05,
+  "mqtt_host": "127.0.0.1",
+  "mqtt_port": 18883,
+  "api_host": "127.0.0.1",
+  "api_port": 8765
+}
+

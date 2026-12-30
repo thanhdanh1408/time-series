@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHT31 · Dữ liệu thiết bị thật</title>
+<style>
+:root{font:14px "Segoe UI",Arial,sans-serif;color:#203b47;background:#f2f5f5}*{box-sizing:border-box}body{margin:0}header{padding:22px max(22px,calc((100vw - 1220px)/2));background:#163b44;color:white;display:flex;justify-content:space-between;align-items:center;gap:15px}header small{font-size:10px;letter-spacing:2px;color:#8dd2c5}h1{margin:7px 0 0;font-size:25px}header a{color:#bdcec9;font-size:12px}main{max-width:1264px;margin:auto;padding:24px 22px}.intro{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:17px}.intro p{margin:4px 0;font-size:12px;color:#627a80}.badge{display:inline-block;border-radius:20px;padding:7px 11px;font-size:11px;background:#e6efec;color:#376f65}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card,.plot,.session,.details{background:#fff;border:1px solid #dde5e6;border-radius:12px;padding:18px}.card>span{display:block;font-size:11px;color:#70848b;text-transform:uppercase;letter-spacing:.8px}.card strong{display:block;font-size:34px;margin:13px 0 6px;font-weight:600}.card strong small{font-size:17px;font-weight:400;color:#70848b}.card>small{font-size:11px;color:#71858a}.session{margin:19px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.session label{font-size:12px;font-weight:600}.session select{flex:1;min-width:180px;border:1px solid #d5dfdf;padding:9px;border-radius:7px;color:#284750;background:white}.button{display:inline-block;text-decoration:none;border-radius:7px;background:#176e64;padding:10px 14px;color:white;font-size:12px}.button[aria-disabled=true]{opacity:.4;pointer-events:none}.plots{display:grid;grid-template-columns:1fr 1fr;gap:15px}.plot h2{font-size:14px;margin:0 0 12px}.plot canvas{width:100%;height:230px;display:block}.plot small{font-size:10px;color:#809096}.details{margin-top:18px}.details h2{font-size:14px;margin-top:0}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}th,td{padding:11px;text-align:left;border-bottom:1px solid #e7eded}th{color:#73858a;font-size:10px;font-weight:600;text-transform:uppercase}.muted{color:#778a8d}.error{color:#b34f40}.ok{color:#187766}footer{font-size:11px;line-height:1.8;color:#71858b;margin-top:18px}#notice{font-size:12px;line-height:1.7;color:#61777d;margin-bottom:15px}#error{color:#b34f40;margin:10px 0;white-space:pre-wrap}.empty{text-align:center;color:#889b9e;padding:30px}button{font:inherit}@media(max-width:850px){.cards{grid-template-columns:1fr 1fr}.plots{grid-template-columns:1fr}header{padding:19px}.intro{align-items:start}.card{padding:14px}.card strong{font-size:28px}main{padding:18px 12px}.card>span{font-size:10px}}@media(max-width:430px){h1{font-size:21px}.intro{flex-direction:column}.card strong{font-size:25px}}
+</style><link rel="stylesheet" href="/static/system-shell.css?v=readings1"><link rel="stylesheet" href="/static/hardware-alerts.css"></head><body class="system-page hardware-page">
+<aside class="system-sidebar" aria-label="Điều hướng hệ thống"><a class="system-brand" href="/"><span class="system-brand-mark">◇</span><span>OUTLIER<span class="system-brand-small">RESEARCH LAB</span></span></a><div class="system-nav-label">THỰC NGHIỆM GIẢ LẬP · DATASET</div><a class="system-link" href="/"><span>◉</span>Dashboard PeMS</a><div class="system-nav-label hardware">THỰC NGHIỆM THIẾT BỊ THẬT</div><a class="system-link active" href="/hardware/"><span>◉</span>Dữ liệu ESP32–SHT31</a><a class="system-link" href="/hardware/model/"><span>◇</span>Kết quả IF / LSTM</a><div class="system-sidebar-bottom"><span class="system-pill">LOCAL PROTOTYPE</span><p>Một hệ thống · Hai nhánh thực nghiệm</p></div></aside>
+<header><div><small>ĐỒ ÁN TỐT NGHIỆP / THIẾT BỊ THẬT</small><h1>ESP32 + SHT31</h1></div><div id="status" class="connecting" role="status">● Đang kiểm tra thiết bị…</div></header>
+<main><div id="error" role="alert"></div><div id="notice">Chưa có bản tin. Nạp firmware MQTT và kết nối ESP32 cùng mạng với máy tính.</div>
+<section class="cards"><article class="card measurement temperature-reading"><span>Nhiệt độ gần nhất</span><strong id="temperature">— <small>°C</small></strong><small id="sensorState">Chờ cảm biến</small></article><article class="card measurement humidity-reading"><span>Độ ẩm gần nhất</span><strong id="humidity">— <small>%RH</small></strong><small id="lastSeen">Chưa nhận dữ liệu</small></article><article class="card"><span>Bản tin đã lưu</span><strong id="stored">0</strong><small id="counts">Trùng: 0 · Không hợp lệ: 0</small></article><article class="card"><span>Wi-Fi ESP32</span><strong id="rssi">— <small>dBm</small></strong><small id="clockQuality">Chưa có thông tin đồng hồ</small></article></section>
+<section id="liveAlert" data-level="idle" role="status" aria-live="polite">
+  <div><span>Giám sát nhiệt độ trực tiếp</span><strong id="liveLabel">Đang kiểm tra…</strong></div>
+  <div id="liveDetail"></div>
+</section>
+<div class="session"><label for="session">Lượt thu ESP32</label><select id="session"><option value="">Chưa có lượt thu</option></select><a id="export" class="button" aria-disabled="true">Xuất CSV lượt thu</a><a id="excelExport" class="excel-download" aria-disabled="true">Xuất Excel lượt thu</a></div>
+<div class="alert-totals">
+  <strong id="scope">Lượt thu đã chọn</strong>
+  <span>Isolation Forest <b id="ifCount">—</b></span>
+  <span>LSTM Autoencoder <b id="lstmCount">—</b></span>
+  <a hidden id="captureLink">Xem chi tiết →</a>
+</div>
+<section class="plots"><article class="plot temperature-reading"><h2>Nhiệt độ · °C</h2><canvas id="temperaturePlot" aria-label="Biểu đồ nhiệt độ"></canvas><small><span class="key one">Một mô hình cảnh báo</span><span class="key both">Cả hai cảnh báo</span></small></article><article class="plot humidity-reading"><h2>Độ ẩm tương đối · %RH</h2><canvas id="humidityPlot" aria-label="Biểu đồ độ ẩm"></canvas><small>Dùng thời gian nhận tại máy tính nếu ESP32 chưa đồng bộ NTP.</small></article></section>
+<section class="details" id="historyPanel">
+ <div class="flex"><h2>Lịch sử cảnh báo</h2><span id="alertSummary"></span></div>
+ <div class="table-wrap"><table><thead><tr><th>Thời gian nhận</th><th>Seq</th><th>Nhiệt độ</th><th>Cảnh báo</th><th>IF · Điểm / ngưỡng</th><th>LSTM · Điểm / ngưỡng</th></tr></thead><tbody id="alertRows"></tbody></table></div>
+ <div id="alertPages" hidden><button id="prevAlert">← Trước</button><span id="pageNumber"></span><button id="nextAlert">Sau →</button></div>
+</section>
+<section class="details"><h2>Các mẫu gần nhất trong lượt thu đã chọn</h2><div class="table-wrap"><table><thead><tr><th>Seq</th><th>Thời gian</th><th>°C</th><th>%RH</th><th>Cảm biến</th><th>Đồng hồ</th><th>MQTT QoS</th></tr></thead><tbody id="rows"><tr><td colspan="7" class="empty">Chưa có mẫu</td></tr></tbody></table></div></section>
+<footer><a id="homeLink" href="/">Thực nghiệm giả lập</a> · <a id="modelLink" href="/hardware/model/">Kết quả IF / LSTM của SHT31</a><br>Trang này hiển thị số đo gốc. Mô hình SHT31 dùng nhiệt độ và chưa có nhãn tác động vật lý. Mô hình PeMS04 không được dùng để suy luận nhiệt độ. Bản tin lỗi cảm biến được lưu với giá trị trống, không thay bằng 0. Không khẳng định không mất mẫu khi ESP32 hoặc mạng bị ngắt.</footer>
+</main>
+<script src="/static/sensor-plot.js?v=alerts1"></script>
+<script src="/static/hardware-alerts.js"></script>
+<script>
+const navigationScript=document.createElement('script');navigationScript.src='/static/navigation.js';document.head.append(navigationScript);
+const $=id=>document.getElementById(id);let sessions=[],rows=[],busy=false;
+const apiBase=location.pathname.startsWith('/hardware')?'/hardware':'';
+if(!apiBase){$('homeLink').href='http://127.0.0.1:8765/';$('modelLink').href='http://127.0.0.1:8770/'}
+const fmt=(x,d=2)=>x===null||x===undefined?'—':Number(x).toFixed(d);
+const sessionKey=s=>s.device_id+'|'+s.boot_id;
+async function get(path){const r=await fetch(apiBase+path,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
+function draw(){
+  plotSensor('temperaturePlot','temperature_c',rows);
+  plotSensor('humidityPlot','humidity_pct',rows);
+}
+async function refresh(){if(busy)return;busy=true;try{
+ const [health,newSessions]=await Promise.all([get('/api/hardware/health'),get('/api/hardware/sessions')]);$('error').textContent='';const status=$('status');status.className=health.device_connected?'connected':'disconnected';status.textContent=health.device_connected?'● Đã kết nối ESP32 + SHT31':health.device_status==='sensor_error'?'● ESP32 có tín hiệu · SHT31 lỗi':'● Chưa kết nối ESP32 + SHT31';$('stored').textContent=health.stored.toLocaleString('vi-VN');$('counts').textContent='Trùng: '+(health.events.duplicate||0)+' · Không hợp lệ: '+(health.events.invalid_payload||0);
+ const latest=health.latest;
+ updateLive(health);
+ if(latest){$('notice').textContent=health.device_connected?latest.device_id+' · Đang nhận dữ liệu trực tiếp từ thiết bị':health.device_status==='sensor_error'?'Đã nhận bản tin mới từ ESP32 nhưng SHT31 báo '+latest.sensor_status+'.':`Dữ liệu đã lưu · Mẫu gần nhất lúc ${new Date(latest.received_at).toLocaleString("vi-VN")}`;$('temperature').innerHTML=fmt(latest.temperature_c)+' <small>°C</small>';$('humidity').innerHTML=fmt(latest.humidity_pct)+' <small>%RH</small>';$('rssi').innerHTML=fmt(latest.wifi_rssi_dbm,0)+' <small>dBm</small>';$('sensorState').textContent=latest.sensor_status==='ok'?'Đọc cảm biến hợp lệ':'Lỗi cảm biến: '+latest.sensor_status;$('lastSeen').textContent='Mẫu cuối: '+new Date(latest.received_at).toLocaleString('vi-VN');$('clockQuality').textContent=latest.time_quality==='ntp'?'Đồng hồ ESP32 đã đồng bộ NTP':'Chưa NTP · dùng giờ nhận trên máy tính';}else{$('notice').textContent='ESP32–SHT31 chưa kết nối và chưa có dữ liệu lịch sử.';}
+ const old=$('session').value;const follow=!old||old===sessionKey(sessions[0]||{});sessions=newSessions;const keys=sessions.map(sessionKey);if(keys.join()!==[...$('session').options].map(o=>o.value).filter(Boolean).join()){
+  $('session').replaceChildren();for(const s of sessions){const o=document.createElement('option');o.value=sessionKey(s);o.textContent=s.device_id+' · boot '+s.boot_id.slice(0,8)+' · '+s.samples+' mẫu';$('session').append(o);}if(!follow&&keys.includes(old))$('session').value=old;
+ }else{sessions.forEach((s,i)=>$('session').options[i].textContent=s.device_id+' · boot '+s.boot_id.slice(0,8)+' · '+s.samples+' mẫu');}
+ const selection=$('session').value;
+ if(selection){
+  const [device_id,boot_id]=selection.split('|'),params=new URLSearchParams({device_id,boot_id});
+  const download=apiBase+'/api/hardware/export?'+params;
+  $('export').href=download;
+  $('excelExport').href=download+'&format=xlsx';
+  for(const link of [$('export'),$('excelExport')])link.setAttribute('aria-disabled','false');
+  const data=await loadCapture(selection,params,sessions.find(s=>sessionKey(s)===selection),health);
+  if(selection!==$('session').value)return;
+  rows=data;
+  $('rows').replaceChildren();
+  for(const r of rows.slice(-20).reverse()){const tr=document.createElement('tr');const values=[r.sequence_number,new Date(r.effective_timestamp).toLocaleString('vi-VN'),fmt(r.temperature_c),fmt(r.humidity_pct),r.sensor_status,r.time_quality,r.mqtt_qos];for(const value of values){const td=document.createElement('td');td.textContent=value;tr.append(td);}$('rows').append(tr);}
+ }else{rows=[];clearCapture();for(const link of [$('export'),$('excelExport')]){
+    link.removeAttribute('href');link.setAttribute('aria-disabled','true');
+  }}
+ draw();
+ }catch(e){updateLive(null);$('error').textContent='Chưa kết nối được backend: '+e.message;$('status').className='disconnected';$('status').textContent='● Mất kết nối backend';}finally{busy=false;if(selectionChanged){selectionChanged=false;refresh()}}}
+let selectionChanged=false;
+$('session').onchange=()=>{
+  rows=[];draw();clearCapture();$('rows').replaceChildren();
+  for(const link of [$('export'),$('excelExport')]){link.removeAttribute('href');link.setAttribute('aria-disabled','true')}
+  if(busy)selectionChanged=true;else refresh();
+};window.addEventListener('resize',draw);refresh();setInterval(refresh,2000);
+</script></body></html>

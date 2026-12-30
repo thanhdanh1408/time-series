@@ -1,0 +1,6 @@
+.nav-label-hardware{margin-top:22px}
+body{font-size:16px}
+.experiment-nav{display:block;padding:12px 13px;color:#bfcbd9;text-decoration:none;font-size:12px;border-radius:8px;margin:2px 0}
+.experiment-nav:hover{background:#223851;color:#b2f2df}
+.experiment-nav span{display:inline-block;width:25px}
+@media(max-width:720px){.experiment-nav{font-size:10px;padding:9px 6px}.experiment-nav span{display:none}}

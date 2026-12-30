@@ -1,0 +1,54 @@
+#boots a{display:grid;grid-template-columns:1fr 1.35fr .65fr auto;align-items:center;gap:12px;padding:12px 10px;border-top:1px solid var(--system-line);text-decoration:none;font-size:14px;color:#24333d}
+#boots a:hover,#boots a:focus-visible{background:#eff8f5}
+#boots a span:nth-child(2),#boots a span:nth-child(3){color:#556574;font-size:13px}
+#boots a span:last-child{color:var(--primary);font-weight:600}
+.capture-page *{box-sizing:border-box}
+.capture-page [hidden]{display:none}
+.capture-page main{line-height:1.5;min-width:0}
+.capture-page a{font-size:14px;text-decoration:none;font-weight:600}
+.capture-page a:hover{text-decoration:underline}
+.capture-page .heading{margin:14px 0 5px}
+.capture-page h1,.capture-page h2,.capture-page p{margin:0}
+.capture-page h1{font-size:26px;line-height:1.3}
+.capture-page h2{font-size:17px}
+.capture-page p,.capture-page small,#pages{font-size:13px;color:#536475;overflow-wrap:anywhere}
+.capture-page .plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.capture-page :is(.card,.plot){background:white;padding:18px 20px;margin-top:18px;min-width:0}
+.capture-page canvas{width:100%;height:230px;display:block;margin:10px 0}
+.capture-page .scroll{overflow:auto;margin-top:12px}
+.capture-page table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums}
+.capture-page th,.capture-page td{padding:10px 12px;border-bottom:1px solid #e6ebec}
+.capture-page th{color:#465665}
+.capture-page tr:last-child td{border:0}
+.capture-page .event,.capture-page .alarm{color:#9e391c;background:#fff6ee}
+.capture-page button{border:1px solid #a7cfc9;border-radius:6px;padding:8px 12px;background:white;color:var(--primary-dark);font:600 14px "Segoe UI",sans-serif;cursor:pointer}
+.capture-page button:hover{background:#edf8f6}
+.capture-page button:disabled{opacity:.45;cursor:default}
+#pages{margin:12px 0 0}
+#summary{margin-top:5px}
+@media(max-width:1100px){#boots a{grid-template-columns:1fr auto;gap:5px 12px}#boots a span:nth-child(2){grid-area:2/1;overflow-wrap:anywhere}#boots a span:last-child{grid-area:2/2}}
+@media(max-width:980px){.capture-page .plots{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.capture-page h1{font-size:21px}.capture-page :is(.card,.plot){padding:14px}#boots a{font-size:13px;padding:12px 0}#boots a span{font-size:12px}}.capture-page .plot h2{color:var(--reading-text)}
+
+.capture-page h3{margin:20px 0 2px;font-size:15px}
+#scores{margin-top:10px;min-width:0;color:#536475;font-size:14px}
+#entries td small{display:block;font-variant-numeric:tabular-nums;font-size:12px}
+#entries td{vertical-align:middle}
+
+/* Give the sensor trace enough room to read individual alerts. */
+.capture-page .plots{grid-template-columns:minmax(0,1fr)}
+#temperaturePlot{width:100%;height:315px;min-width:0;margin:32px 0 8px}
+.capture-page .temperature-reading h2{color:#00594F}
+@media(max-width:600px){#temperaturePlot{margin-top:48px}}
+
+.chart-tools{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+.capture-page .chart-tools button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;min-width:40px;font-size:13px;padding:7px 10px}
+.chart-tools svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.capture-page .chart-tools button[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:white}
+#temperaturePlot{margin:0 0 8px}
+#humidityPlot{width:100%;min-width:0;height:280px}
+@media(max-width:600px){#temperaturePlot{margin-top:0}.capture-page .chart-tools button{padding:7px 9px}}
+
+#boots a strong{display:block;font-size:15px;font-weight:600;line-height:1.5;margin:0}
+#captures>h2{font-size:18px}
+@media(max-width:600px){#boots a strong{font-size:14px}#boots a{padding:10px 0}}

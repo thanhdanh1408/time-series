@@ -1,0 +1,68 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SHT31 · Mô hình thử nghiệm</title><link rel="stylesheet" href="/static/system-shell.css?v=readings1">
+<style>
+.page-links{display:none}
+*{box-sizing:border-box}
+main{line-height:1.5}
+h1,h2,h3,p{margin:0}
+h2{font-size:19px}h3{font-size:15px;margin:16px 0 8px}
+a{color:#334658}
+.muted,#status,#deviceStatus,time{color:#596574;font-size:13px}
+#deviceStatus{margin:16px 16px 0 0;display:inline-block;font-weight:600}
+#status{display:inline-block}
+#error,.alarm{color:#953a26}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.card,.table{background:white;padding:18px;min-width:0}
+.card strong{display:block;font-size:clamp(18px,1.6vw,24px);margin:6px 0}
+@media(max-width:700px){.cards{grid-template-columns:1fr;gap:6px}.card{padding:12px}.cards strong{display:inline;margin-left:8px;font-size:16px}.cards .muted{display:block}summary time{display:block;margin-left:20px}.system-sidebar .system-link{width:auto;flex-shrink:0}}
+</style>
+<body class="system-page model-page"><aside class="system-sidebar" aria-label="Điều hướng hệ thống"><a class="system-brand" href="/"><span class="system-brand-mark">◇</span><span>OUTLIER<span class="system-brand-small">RESEARCH LAB</span></span></a><div class="system-nav-label">THỰC NGHIỆM GIẢ LẬP · DATASET</div><a class="system-link" href="/"><span>◉</span>Dashboard PeMS</a><div class="system-nav-label hardware">THỰC NGHIỆM THIẾT BỊ THẬT</div><a class="system-link" href="/hardware/"><span>◉</span>Dữ liệu ESP32–SHT31</a><a class="system-link active" href="/hardware/model/"><span>◇</span>Kết quả IF / LSTM</a><div class="system-sidebar-bottom"><span class="system-pill">LOCAL PROTOTYPE</span><p>Một hệ thống · Hai nhánh thực nghiệm</p></div></aside>
+<main><div class="page-links"><a id="hardwareLink" href="/hardware/">Số đo và CSV thiết bị</a> · <a id="homeLink" href="/">Thực nghiệm giả lập</a></div><h1>Kết quả IF và LSTM</h1>
+<p class="muted">ESP32–SHT31 · Phát hiện thay đổi nhiệt độ so với nền đã học từ một phiên thu.</p>
+<p id="deviceStatus" role="status" class="connecting">● Đang kiểm tra ESP32 + SHT31…</p><p id="status">Đang nạp mô hình…</p><p id="error"></p><section class="cards"><article class="card measurement temperature-reading"><span>Nhiệt độ</span><strong id="temperature">—</strong><span class="muted" id="time">Chờ dữ liệu</span></article><article class="card">Isolation Forest<strong id="ifLabel">—</strong><span class="muted" id="ifScore"></span></article><article class="card">LSTM Autoencoder<strong id="aeLabel">—</strong><span class="muted" id="aeScore"></span></article></section>
+<link rel="stylesheet" href="/static/capture.css?v=compact1">
+
+<section class="card" id="captures">
+  <h2>Nhật ký thu dữ liệu</h2>
+  <div id="boots">Đang tải…</div>
+</section>
+</main>
+<script>
+const navigationScript=document.createElement('script');navigationScript.src='/static/navigation.js';document.head.append(navigationScript);
+const $=id=>document.getElementById(id);let busy=false;
+const apiBase=location.pathname.startsWith('/hardware/model')?'/hardware/model':'';
+if(!apiBase){$('hardwareLink').href='http://127.0.0.1:8766/';$('homeLink').href='http://127.0.0.1:8765/'}
+function updateDeviceStatus(health){
+  const node=$('deviceStatus');
+  node.className=health?.device_connected?'connected':'disconnected';
+  node.textContent=!health?'● Mất kết nối backend':
+    health.device_connected?'● Đã kết nối ESP32 + SHT31':
+    health.device_status==='sensor_error'?'● ESP32 có tín hiệu · SHT31 lỗi':'● Chưa kết nối ESP32 + SHT31';
+}
+const f=x=>Number(x).toPrecision(5);
+async function update(){
+  if(busy)return;
+  busy=true;
+  try{
+    const response=await fetch(apiBase+'/api/model/health',{cache:'no-store'});
+    if(!response.ok)throw Error('HTTP '+response.status);
+    const h=await response.json(),latest=h.latest;
+    updateDeviceStatus(h);
+    $('error').textContent=h.error||'';
+    const age=latest?(Date.parse(h.server_time)-Date.parse(latest.received_at))/1000:null;
+    $('status').textContent=({ready:'Sẵn sàng',loading:'Đang tải',error:'Lỗi'}[h.status]||h.status)
+      +' · Đã xử lý '+h.processed+' · Hàng chờ: '+h.backlog_records+(age>10?' · Dữ liệu đã lưu':'');
+    if(!latest)return;
+    $('temperature').textContent=latest.temperature_c===null?'—':Number(latest.temperature_c).toFixed(2)+' °C';
+    $('time').textContent='Nhận '+new Date(latest.received_at).toLocaleString('vi-VN');
+    const predictions=latest.models_json?JSON.parse(latest.models_json):{};
+    for(const [id,name] of [['if','isolation_forest'],['ae','lstm_autoencoder']]){
+      const m=predictions[name];
+      $(id+'Label').textContent=m?(m.label?'Vượt ngưỡng nền':'Trong ngưỡng nền'):latest.state;
+      $(id+'Label').className=m?.label?'alarm':'';
+      $(id+'Score').textContent=m?'Score '+f(m.score)+' / ngưỡng '+f(m.threshold)+' · '+m.inference_ms.toFixed(2)+' ms':'';
+    }
+  }catch(e){updateDeviceStatus(null);$('error').textContent=e.message}
+  finally{busy=false}
+}
+update();setInterval(update,2000);
+</script><script src="/static/device-sessions.js?v=capture1"></script></body></html>

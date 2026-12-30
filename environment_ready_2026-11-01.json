@@ -1,0 +1,62 @@
+﻿{
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "executable": "D:\\DoAnTotNghiep\\source_code\\.venv\\Scripts\\python.exe",
+  "prefix": "D:\\DoAnTotNghiep\\source_code\\.venv",
+  "project_venv": true,
+  "packages": [
+    {
+      "package": "numpy",
+      "version": "2.5.4",
+      "ok": true,
+      "loaded_from": "D:\\DoAnTotNghiep\\source_code\\.venv\\Lib\\site-packages\\numpy\\__init__.py"
+    },
+    {
+      "package": "pandas",
+      "version": "2.3.3",
+      "ok": true,
+      "loaded_from": "D:\\DoAnTotNghiep\\source_code\\.venv\\Lib\\site-packages\\pandas\\__init__.py"
+    },
+    {
+      "package": "scikit-learn",
+      "version": "1.8.0",
+      "ok": true,
+      "loaded_from": "D:\\DoAnTotNghiep\\source_code\\.venv\\Lib\\site-packages\\sklearn\\__init__.py"
+    },
+    {
+      "package": "tensorflow",
+      "version": "2.20.0",
+      "ok": true,
+      "loaded_from": "D:\\DoAnTotNghiep\\source_code\\.venv\\Lib\\site-packages\\tensorflow\\__init__.py"
+    },
+    {
+      "package": "fastapi",
+      "version": "0.143.3",
+      "ok": true,
+      "loaded_from": "D:\\DoAnTotNghiep\\source_code\\.venv\\Lib\\site-packages\\fastapi\\__init__.py"
+    },
+    {
+      "package": "uvicorn",
+      "version": "0.54.0",
+      "ok": true,
+      "loaded_from": "D:\\DoAnTotNghiep\\source_code\\.venv\\Lib\\site-packages\\uvicorn\\__init__.py"
+    },
+    {
+      "package": "amqtt",
+      "version": "0.12.1",
+      "ok": true,
+      "loaded_from": "D:\\DoAnTotNghiep\\source_code\\.venv\\Lib\\site-packages\\amqtt\\__init__.py"
+    },
+    {
+      "package": "paho-mqtt",
+      "version": "2.1.0",
+      "ok": true,
+      "loaded_from": "D:\\DoAnTotNghiep\\source_code\\.venv\\Lib\\site-packages\\paho\\mqtt\\client.py"
+    },
+    {
+      "package": "pytest",
+      "version": "9.1.1",
+      "ok": true,
+      "loaded_from": "D:\\DoAnTotNghiep\\source_code\\.venv\\Lib\\site-packages\\pytest\\__init__.py"
+    }
+  ]
+}

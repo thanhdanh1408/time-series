@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chi tiết lượt thu · ESP32–SHT31</title>
+<link rel="stylesheet" href="/static/system-shell.css?v=readings1">
+<link rel="stylesheet" href="/static/capture.css?v=zoom1">
+<script defer src="/static/navigation.js"></script>
+<script defer src="/static/sensor-plot.js?v=alerts1"></script>
+<script defer src="/static-plotly.js"></script>
+<script defer src="/static/capture.js?v=zoom1"></script>
+</head>
+<body class="system-page capture-page">
+<aside class="system-sidebar"></aside>
+<main>
+<a class="back" href="/hardware/model/#captures">← Nhật ký thu dữ liệu</a>
+<div class="flex heading">
+  <h1 id="title">Chi tiết lượt thu</h1>
+  <div class="flex" id="files" hidden><a id="csv">Xuất CSV</a><a class="excel-download" id="xlsx">Xuất Excel</a></div>
+</div>
+<p id="meta" role="status">Đang tải dữ liệu…</p>
+<div id="content" hidden>
+  <div class="plots">
+    <article class="plot temperature-reading"><h2>Nhiệt độ · °C</h2><div id="temperaturePlot" role="img" aria-label="Đường nhiệt độ xanh đậm và cảnh báo IF cam, LSTM đỏ, cả hai tím"></div><small id="temperatureRange"></small><br><small>Bấm chú giải để ẩn/hiện đường số đo hoặc nhóm cảnh báo. Dùng kính lúp hoặc kéo chọn vùng để phóng to. Bấm Toàn bộ để khôi phục.</small></article>
+    <article class="plot humidity-reading"><h2>Độ ẩm tương đối · %RH</h2><div id="humidityPlot" role="img" aria-label="Biểu đồ độ ẩm theo thời gian"></div><small id="humidityRange"></small></article>
+  </div>
+  <section class="card">
+    <div class="flex"><h2>Kết quả IF và LSTM</h2><a id="predictionsCsv" hidden>Xuất CSV dự đoán</a></div>
+    <small id="valid"></small>
+    <div class="scroll"><table><thead><tr><th>Mô hình</th><th>Dự đoán</th><th>Vượt ngưỡng</th><th>Tỷ lệ cảnh báo</th></tr></thead><tbody id="models"></tbody></table></div>
+    <h3>Điểm bất thường / ngưỡng</h3>
+    <small>Tỷ lệ lớn hơn 1 cho biết điểm vượt ngưỡng. Khoảng trống là lúc chưa có dự đoán hoặc thiếu mẫu.</small>
+    <div id="scores" aria-label="Tỷ lệ điểm trên ngưỡng theo thời gian nhận mẫu"></div>
+  </section>
+<section class="card" id="physicalComparisonPanel">
+ <div class="flex"><h2>So sánh IF và LSTM</h2><select id="physicalEvaluation" aria-label="Chọn lượt đánh giá" hidden></select></div>
+ <p id="physicalComparisonNote">Đang tải kết quả đánh giá…</p>
+ <div id="physicalComparison"></div>
+</section>
+  <section class="card" id="log">
+    <div class="flex"><h2>Nhật ký phiên</h2><button id="toggle" aria-expanded="false" aria-controls="entries">Xem tất cả log</button></div>
+    <p id="summary" aria-live="polite"></p>
+    <div class="scroll"><table>
+      <thead><tr><th>Thời gian nhận</th><th>Seq</th><th>Nhiệt độ °C</th><th>Độ ẩm %RH</th><th>Cảm biến</th><th>IF · Điểm / ngưỡng</th><th>LSTM · Điểm / ngưỡng</th><th>Trạng thái mô hình</th><th>Vai trò dữ liệu</th><th>Wi-Fi (dBm)</th></tr></thead>
+      <tbody id="entries"></tbody>
+    </table></div>
+    <div id="pages" class="flex" hidden><button id="prev">← Trước</button><span id="current"></span><button id="next">Sau →</button></div>
+  </section>
+</div>
+</main>
+<script src="/static/model-comparison.js?v=1"></script><script src="/static/physical-comparison.js?v=1"></script></body></html>

@@ -1,0 +1,27 @@
+#liveAlert,.alert-totals{display:flex;gap:12px 26px;align-items:center;flex-wrap:wrap;font-size:14px}
+#liveAlert{--tone:#485969;--tint:#fff;margin-top:16px;border:1px solid var(--system-line);border-left:4px solid var(--tone);padding:14px 18px;background:var(--tint);border-radius:9px;justify-content:space-between}
+#liveAlert[data-level=ok]{--tone:#00594f;--tint:#ecf8f3}
+#liveAlert[data-level=one]{--tone:#984900;--tint:#fff7ea}
+#liveAlert[data-level=both]{--tone:#b42318;--tint:#fff1f0}
+#liveAlert span,#liveDetail,#alertSummary{font-size:13px;color:#536475;line-height:1.5}
+#liveAlert strong{display:block;color:var(--tone);font-size:18px;margin-top:3px}
+.alert-totals{margin:16px 0;color:#415365;font-size:13px}
+.alert-totals b{margin-left:5px;color:var(--primary-dark);font-size:15px}
+.alert-totals a{margin-left:auto;text-decoration:none;font-weight:600}
+.hardware-page .session{margin-bottom:12px}
+.hardware-page .plots{grid-template-columns:repeat(2,minmax(0,1fr))}
+.key{white-space:nowrap;display:inline-block;margin-right:14px}
+.key:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:#e28a08}
+.key.both:before{background:#981b38;border-radius:1px;transform:rotate(45deg)}
+#historyPanel h2{margin:0;font-size:17px}
+#historyPanel .table-wrap{margin-top:14px}
+#historyPanel th{font-size:12px;color:#475769;text-transform:none}
+#historyPanel td{font-size:13px;font-variant-numeric:tabular-nums}
+#historyPanel td.one{color:#984900}
+#historyPanel td.both{color:#b42318}
+#historyPanel :is(.one,.both,.exceeded){font-weight:650}
+#alertPages:not([hidden]){display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-top:12px}
+#alertPages button{background:white;border:1px solid #bfd7d4;border-radius:6px;color:var(--primary-dark);padding:7px 12px;cursor:pointer}
+#alertPages button:disabled{opacity:.5;cursor:default}
+@media(max-width:950px){.hardware-page .plots{grid-template-columns:minmax(0,1fr)}.alert-totals a{margin-left:0}}
+@media(max-width:600px){.alert-totals strong{width:100%}#liveDetail{overflow-wrap:anywhere}}

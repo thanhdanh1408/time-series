@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IoT Outlier Lab · Hệ thống thực nghiệm</title><link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/unified.css">
+<link rel="stylesheet" href="/static/system-shell.css?v=readings1"><script src="/static/navigation.js" defer></script><script src="/static-plotly.js" defer></script><script src="/static/model-comparison.js?v=1" defer></script><script src="/static/app.js?v=replay2" defer></script></head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="/"><span class="brand-mark">◈</span><span>OUTLIER<span class="brand-small">RESEARCH LAB</span></span></a>
+  <div class="nav-label">THỰC NGHIỆM GIẢ LẬP · DATASET</div>
+  <button class="nav active" data-tab="monitor"><span>◉</span> Giám sát trực tiếp</button>
+  <button class="nav" data-tab="experiments"><span>▤</span> Kết quả mô hình</button>
+  <button class="nav" data-tab="dataset"><span>▥</span> Dữ liệu & phương pháp</button>
+  <div class="nav-label nav-label-hardware">THỰC NGHIỆM THIẾT BỊ THẬT</div>
+  <a class="experiment-nav" href="/hardware/"><span>◉</span> Dữ liệu ESP32–SHT31</a>
+  <a class="experiment-nav" href="/hardware/model/"><span>◇</span> Kết quả IF / LSTM</a>
+  <div class="side-bottom"><span class="pill">LOCAL PROTOTYPE</span><p>Giả lập: PeMS04 / PeMS08<br>Thiết bị thật: ESP32–SHT31</p><a href="/docs" target="_blank" rel="noreferrer">Tài liệu API</a></div>
+</aside>
+<main>
+  <header><div><div class="eyebrow">ĐỒ ÁN TỐT NGHIỆP / IOT TIME SERIES</div><h1 id="pageTitle">Giám sát bất thường</h1></div><div class="connection"><span class="dot" id="connectionDot"></span><span id="connectionText">Đang kết nối…</span><span class="clock" id="clock"></span></div></header>
+  <div class="source-banner"><span class="source-tag">DỮ LIỆU ĐO THỰC</span> PeMS04 từ kho nghiên cứu ASTGNN · Nhãn kiểm thử là bất thường chèn có kiểm soát.<span class="subtle">Chưa phải tái lập nguyên bản paper 43.</span></div>
+  <div class="source-banner" id="experimentContext" role="status">Đang đọc thông tin đợt thực nghiệm…</div>
+
+  <section id="monitor" class="tab active">
+    <div class="cards">
+      <article><span class="card-label">Bản tin đã lưu</span><strong id="stored">0</strong><span class="card-foot" id="progress">Chưa có phiên phát lại</span></article>
+      <article><span class="card-label">Thiết bị giả lập</span><strong id="deviceCount">3</strong><span class="card-foot">Mỗi nút là một chuỗi độc lập</span></article>
+      <article><span class="card-label">Dự đoán bất thường</span><strong class="coral" id="anomalyCount">0</strong><span class="card-foot">Hai mô hình trên thiết bị đang xem</span></article>
+      <article><span class="card-label">Hàng đợi xử lý</span><strong id="queueCount">0</strong><span class="card-foot" id="runState">Sẵn sàng phát dữ liệu</span></article>
+    </div>
+    <div class="workspace">
+      <div class="primary-column">
+        <article class="panel chart-panel"><div class="panel-title"><div><h2>Luồng cảm biến</h2><p>Giữ thời gian lịch sử, phát nhanh theo nhịp MQTT</p></div><select id="deviceSelect" aria-label="Chọn thiết bị"></select></div>
+          <div class="legend"><span><i class="teal-bg"></i>Lưu lượng</span><span><i class="coral-bg"></i>IF cảnh báo</span><span><i class="purple-bg"></i>LSTM cảnh báo</span><span id="windowState" class="right-label">Đang chờ dữ liệu</span></div>
+          <div id="flowChart" class="chart"><div class="empty">Bắt đầu một phiên phát lại để quan sát dữ liệu.</div></div>
+          <div class="chart-divider"></div><div class="panel-title compact"><h2>Điểm bất thường / ngưỡng</h2><span class="subtle">Tỷ lệ &gt; 1 tương ứng cảnh báo</span></div><div id="scoreChart" class="score-chart"></div>
+        </article>
+        <article class="panel"><div class="panel-title"><div><h2>Lịch sử phát hiện</h2><p>Kết quả theo thời điểm, chưa gộp thành sự kiện</p></div></div>
+          <div class="table-wrap"><table><thead><tr><th>THỜI GIAN DỮ LIỆU</th><th>MÔ HÌNH</th><th>GIÁ TRỊ</th><th>ĐIỂM</th><th>NGƯỠNG</th><th>TRẠNG THÁI</th></tr></thead><tbody id="alertRows"><tr><td colspan="6" class="empty-cell">Chưa có cảnh báo.</td></tr></tbody></table></div>
+        </article>
+      </div>
+      <div class="secondary-column">
+        <article class="panel controls"><div class="panel-title"><div><span class="eyebrow">THIẾT BỊ PYTHON → MQTT</span><h2>Điều khiển giả lập</h2></div><span class="status-chip" id="replayChip">IDLE</span></div>
+          <label for="scenarioSelect">Kịch bản dữ liệu</label><select id="scenarioSelect"><option value="mixed">Hỗn hợp 5 dạng bất thường</option><option value="baseline">Dữ liệu nền nguyên bản</option><option value="positive_spike">Đột biến tăng</option><option value="negative_spike">Đột biến giảm</option><option value="level_shift">Dịch mức kéo dài</option><option value="drift">Trôi dần</option><option value="stuck_at">Giá trị đứng yên</option></select>
+          <label for="faultSelect">Kịch bản truyền nhận</label><select id="faultSelect"><option value="none">Truyền bình thường</option><option value="duplicate">Gửi trùng bản tin</option><option value="missing">Bỏ 5 nhịp ở nút đầu</option><option value="reconnect">Ngắt và kết nối lại publisher</option></select>
+          <div class="input-row"><div><label for="tickInput">Số nhịp / nút</label><input id="tickInput" type="number" min="60" max="3399" value="360"></div><div><label for="intervalInput">Giây / nhịp</label><input id="intervalInput" type="number" min="0.01" max="5" step="0.01" value="0.10"></div></div>
+          <p class="helper">1 nhịp dữ liệu = 5 phút lịch sử. Số giây ở trên là khoảng chờ phát lại, không phải chu kỳ đo thật.</p>
+          <p class="helper">Biểu đồ lưu lượng hiện ngay khi có mẫu; điểm mô hình cần đủ 48 mẫu liên tiếp. 360 nhịp đầu có thể chưa chứa dạng lỗi đã chọn. Chọn 3399 nhịp để phát toàn bộ tập test; tốc độ thực tế còn phụ thuộc thời gian xử lý của mô hình.</p>
+          <button id="startButton" class="button-primary">▶ Bắt đầu phát lại</button><button id="stopButton" class="button-secondary" disabled>■ Dừng phiên hiện tại</button><div id="controlMessage" role="status" class="control-message"></div>
+        </article>
+        <article class="panel"><div class="panel-title"><h2>Phiên thực nghiệm</h2><button id="refreshButton" class="icon-button" aria-label="Làm mới">↻</button></div><select id="runSelect" aria-label="Chọn phiên"><option value="">Chưa có phiên</option></select><div id="runDetails" class="details">Chọn hoặc bắt đầu một phiên để xem tiến độ.</div><button id="evaluateButton" class="button-secondary">Đối chiếu nhãn & offline</button><div id="evaluation" class="evaluation"></div></article>
+        <article class="panel"><div class="panel-title"><h2>Nhật ký hệ thống</h2></div><div id="eventList" class="event-list"><p class="subtle">Các sự kiện kết nối và lỗi sẽ xuất hiện tại đây.</p></div></article>
+      </div>
+    </div>
+    <article class="panel">
+      <div class="panel-title"><div><h2>Nhãn và dự đoán theo mẫu</h2><p>50 mẫu mới nhất của thiết bị đang chọn. 1 = có nhãn, 0 = không, — = chưa có dữ liệu.</p></div><div class="downloads"><a id="exportLink" class="text-link disabled" href="#">Xuất CSV cả phiên ↓</a><a id="excelLink" class="excel-download" aria-disabled="true">Xuất Excel cả phiên</a></div></div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Bảng nhãn và dự đoán">
+        <table class="label-table"><thead>
+          <tr><th scope="col" rowspan="2">Thời gian (UTC)<code>timestamp</code></th><th scope="col" rowspan="2">Lưu lượng<code>value</code></th><th scope="colgroup" colspan="7">Nhãn tham chiếu</th><th scope="colgroup" colspan="2">Dự đoán (1 = bất thường)</th></tr>
+          <tr><th scope="col">Bất thường<code>y_<wbr>true</code></th><th scope="col">Nền<code>label_<wbr>background</code></th><th scope="col">Tăng đột ngột<code>label_<wbr>positive_<wbr>spike</code></th><th scope="col">Giảm đột ngột<code>label_<wbr>negative_<wbr>spike</code></th><th scope="col">Dịch mức<code>label_<wbr>level_<wbr>shift</code></th><th scope="col">Trôi dần<code>label_<wbr>drift</code></th><th scope="col">Đứng yên<code>label_<wbr>stuck_<wbr>at</code></th><th scope="col">Isolation Forest<code>isolation_<wbr>forest_<wbr>label</code></th><th scope="col">LSTM Autoencoder<code>lstm_<wbr>autoencoder_<wbr>label</code></th></tr>
+        </thead><tbody id="labelRows"><tr><td colspan="11" class="empty-cell">Chưa có dữ liệu.</td></tr></tbody></table>
+      </div>
+    </article>
+  </section>
+
+  <section id="experiments" class="tab">
+    <article class="panel"><div class="panel-title"><div><h2>So sánh IF và LSTM</h2><p id="comparisonScope"></p></div><select id="comparisonDevice" aria-label="Node so sánh mô hình"></select></div><div id="simulationComparison"></div><p class="subtle">Accuracy là tỷ lệ dự đoán đúng. Precision, Recall và F1 giúp đối chiếu khả năng phát hiện bất thường.</p></article>
+    <article class="panel"><div class="panel-title"><div><h2>Đánh giá held-out test</h2><p>Cấu hình và ngưỡng được khóa từ validation. Chỉ số tính theo điểm, loại cùng 47 điểm khởi động.</p></div><select id="metricScenario" aria-label="Kịch bản đánh giá"></select></div><div class="table-wrap"><table><thead><tr><th>THIẾT BỊ</th><th>MÔ HÌNH</th><th>PRECISION</th><th>RECALL</th><th>F1</th><th>TP</th><th>FP</th><th>FN</th></tr></thead><tbody id="metricRows"></tbody></table></div></article>
+    <div class="gallery"><article class="panel"><h2>Score trên chuỗi kiểm thử</h2><img id="scoreFigure" alt="Score và ngưỡng của hai mô hình trên chuỗi kiểm thử"></article><article class="panel"><h2>Quá trình học LSTM</h2><img id="lossFigure" alt="Đường loss train và validation"></article><article class="panel"><h2>Ma trận nhầm lẫn</h2><img id="confusionFigure" alt="Ma trận nhầm lẫn của hai mô hình"></article></div>
+    <article class="panel"><h2>Phạm vi kết luận</h2><p>Đánh giá hiện tại sử dụng một seed huấn luyện, ba nút cố định và các sai lệch được chèn. Background chưa được chuyên gia xác nhận bình thường. Kết quả không đại diện cho phát hiện mọi sự cố giao thông thực, không phải kết quả phần cứng và không chứng minh vượt paper gốc.</p></article>
+  </section>
+  <section id="dataset" class="tab"><div class="dataset-grid">
+    <article class="panel"><span class="eyebrow">DATA PROVENANCE</span><h2>Nguồn dữ liệu và phân hoạch</h2><div id="datasetDetails"></div></article>
+    <article class="panel"><h2>Giao thức thực nghiệm</h2><ol class="method-list"><li>Dữ liệu lưu lượng xe đo thực PeMS04, kênh đầu tiên; các nút 0, 1, 2 được chọn trước khi đánh giá.</li><li>Chia 60/20/20 theo thứ tự thời gian; mỗi trạm có mô hình và scaler riêng.</li><li>MinMaxScaler và biên độ injection chỉ khớp trên train. Không cắt các giá trị test vượt miền train.</li><li>Cửa sổ ứng viên 24 / 48 điểm tương ứng 2 / 4 giờ. IF dùng đặc trưng quá khứ, LSTM AE tái tạo toàn cửa sổ.</li><li>Chọn cấu hình và ngưỡng trên validation có nhãn injection; đây là protocol có sử dụng nhãn xác thực.</li><li>Điểm của cửa sổ được gán tại thời điểm kết thúc. Không point-adjustment.</li><li>Hai mô hình cùng nhận chuỗi đầy đủ. Warmup chung 47 điểm; reset buffer khi có khoảng thiếu.</li><li>Nhãn thật được ghép ở bước đánh giá, không xuất hiện trong telemetry hoặc đầu vào mô hình.</li></ol></article>
+    <article class="panel wide"><h2>Kiến trúc đang chạy</h2><div class="pipeline"><span>PeMS04 CSV</span><b>→</b><span>Python Replay</span><b>→</b><span>MQTT · aMQTT</span><b>→</b><span>FastAPI + SQLite</span><b>→</b><span>IF / LSTM AE</span><b>→</b><span>Dashboard</span></div><p class="subtle">Broker MQTT thật, chỉ lắng nghe localhost:18883. aMQTT được dùng để chạy gọn trong môi trường Python; publisher/consumer có thể chuyển sang Mosquitto theo cùng giao thức. Phần cứng ESP32 là giai đoạn bổ sung.</p></article>
+  </div></section>
+  <footer>IoT Outlier Lab <span>·</span> Một hệ thống, hai nhánh thực nghiệm: giả lập bằng dataset và thiết bị thật ESP32–SHT31.</footer>
+</main>
+<dialog id="pointDialog"><button id="closeDialog" class="icon-button dialog-close">✕</button><h2>Chi tiết điểm dữ liệu</h2><pre id="pointDetails"></pre></dialog>
+</body></html>

@@ -1,0 +1,4 @@
+arduino_secrets.h
+*.bin
+*.elf
+*.map

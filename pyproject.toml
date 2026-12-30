@@ -1,0 +1,17 @@
+[project]
+name = "iot-outlier-lab"
+version = "0.1.0"
+description = "Reproducible PeMS outlier experiments and a local MQTT IoT prototype"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "tensorflow==2.20.0", "scikit-learn==1.8.0", "pandas==2.3.3",
+  "numpy==2.5.4", "matplotlib==3.11.2", "fastapi==0.143.3",
+  "uvicorn==0.54.0", "paho-mqtt==2.1.0", "amqtt==0.12.1",
+  "requests==2.34.2", "httpx==0.28.1", "plotly==7.1.0",
+  "psutil==7.2.2", "pytest==9.1.1", "xlsxwriter==3.2.5"
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+

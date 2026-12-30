@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHT31 · Đóng băng và lệch nền</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:#1d4147;font:16px 'Segoe UI',sans-serif;line-height:1.6}main{max-width:1100px;margin:auto;padding:28px 18px}h1{font-size:28px;line-height:1.25}a{color:#18665f}.note{background:#fff2d5;padding:16px;border-radius:10px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0}.card{background:white;border:1px solid #dce5e6;padding:20px;border-radius:10px}.card strong{display:block;font-size:23px;line-height:1.3;margin:12px 0}.muted{color:#5c7277;font-size:14px}.alarm,#error{color:#a23b17}.table{overflow:auto;border-radius:10px;background:white}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}th,td{text-align:left;padding:12px;border-bottom:1px solid #e5eded}#status{overflow-wrap:anywhere}details{margin:16px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}@media(max-width:700px){.cards{grid-template-columns:1fr}h1{font-size:24px}}
+</style>
+<main>
+<nav><a href="http://127.0.0.1:8766">Số đo cảm biến</a> · <a href="http://127.0.0.1:8770">IF và LSTM</a></nav>
+<h1>SHT31 · Đóng băng và lệch nền</h1>
+<p class="note">Hai bộ kiểm tra thử nghiệm, được chọn tham số trên dữ liệu phát triển tối 17/11. Cảnh báo chỉ là <b>nghi ngờ dữ liệu đóng băng</b> hoặc <b>lệch nền kéo dài</b>. EWMA dùng mức nền cố định của phiên này; cần đánh giá lại khi đổi điều kiện phòng. Thay đổi môi trường thật cũng có thể gây cảnh báo. Chưa xác nhận cảm biến hỏng hoặc độ chính xác trên phiên mới.</p>
+<p id="status">Đang kết nối…</p><p id="error" role="alert"></p>
+<section class="cards">
+<article class="card">Nhiệt độ<strong id="temperature">—</strong><span id="time" class="muted">Chờ số đo mới</span></article>
+<article class="card">Độ ổn định giá trị gốc<strong id="frozenLabel">—</strong><span id="frozenDetail" class="muted"></span></article>
+<article class="card">EWMA so với mức nền<strong id="ewmaLabel">—</strong><span id="ewmaDetail" class="muted"></span></article>
+</section>
+<p><a href="/api/guards/export">Xuất CSV kết quả</a></p>
+<div class="table"><table><thead><tr><th>Seq</th><th>Nhiệt độ °C</th><th>Đóng băng</th><th>EWMA</th><th>Trạng thái dữ liệu</th></tr></thead><tbody id="rows"></tbody></table></div>
+<details><summary>Cấu hình đang dùng</summary><pre id="config"></pre></details>
+<p class="muted">Hai bộ kiểm tra tích lũy lại từ đầu sau mất mẫu, đổi boot, lỗi cảm biến hoặc đổi chu kỳ lấy mẫu. Bản tin trùng/cũ không được tính là phép đo mới. Mất dữ liệu mới được hiển thị riêng. IF/LSTM và số đo gốc được giữ nguyên.</p>
+</main>
+<script>
+const el=id=>document.getElementById(id);let busy=false;
+function label(branch,kind){if(!branch)return 'Chưa có kết quả';if(branch.state==='warming_up')return 'Đang tích lũy dữ liệu';return branch.label?(kind==='frozen'?'Nghi đóng băng':'Lệch nền kéo dài'):'Chưa có cảnh báo'}
+async function update(){if(busy)return;busy=true;try{
+ const responses=await Promise.all(['/api/guards/health','/api/guards/predictions?limit=20'].map(async url=>{const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);return response.json()}));
+ const [health,rows]=responses;el('error').textContent=health.error||'';
+ el('status').textContent=(health.status==='ready'?'Đang xử lý':health.status==='error'?'Lỗi bộ kiểm tra':'Đang khởi động')+' · '+health.processed+' mẫu · Hàng chờ '+health.backlog_records+(health.source_fresh?' · Có dữ liệu mới':' · Đang chờ dữ liệu mới');
+ el('config').textContent=JSON.stringify(health.config||{},null,2);const latest=health.latest;
+ if(latest){el('temperature').textContent=latest.temperature_c===null?'—':Number(latest.temperature_c).toFixed(2)+' °C';el('time').textContent='Nhận '+new Date(latest.received_at).toLocaleTimeString('vi-VN');
+ for(const kind of ['frozen','ewma']){const branch=latest.guards[kind];el(kind+'Label').textContent=health.source_fresh?label(branch,kind):'Chờ số đo mới';el(kind+'Label').className=health.source_fresh&&branch?.label?'alarm':'';}
+ const frozen=latest.guards.frozen,ewma=latest.guards.ewma;
+ el('frozenDetail').textContent=frozen?'Khoảng '+frozen.observed_span_s.toFixed(1)+' / '+frozen.required_span_s+' giây · Biên độ '+frozen.range_c.toFixed(3)+' °C':latest.state;
+ el('ewmaDetail').textContent=ewma?'Độ lệch tích lũy '+ewma.value_c.toFixed(3)+' °C · Giới hạn ±'+ewma.limit_c+' °C · Nền '+ewma.reference_c.toFixed(3)+' °C':latest.state;
+ }
+ el('rows').replaceChildren();for(const row of rows){const tr=document.createElement('tr');tr.dataset.readingId=row.reading_id;for(const value of [row.sequence_number,row.temperature_c??'—',label(row.guards.frozen,'frozen'),label(row.guards.ewma,'ewma'),row.state]){const td=document.createElement('td');td.textContent=value;tr.append(td)}el('rows').append(tr)}
+ }catch(error){el('error').textContent='Không cập nhật được: '+error.message;el('status').textContent='Mất kết nối đến bộ kiểm tra';for(const kind of ['frozen','ewma']){el(kind+'Label').textContent='Chưa xác nhận dữ liệu mới';el(kind+'Label').className='';}}finally{busy=false}}
+update();setInterval(update,2000);
+</script></html>
